@@ -1,0 +1,150 @@
+M<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #ffd6e7;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: #ffc0d9;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 330px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    position: relative;
+  }
+
+  img {
+    width: 100px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin: 10px 0;
+  }
+
+  p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  button {
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .yes {
+    background: red;
+    color: white;
+    margin-right: 10px;
+  }
+
+  .no {
+    background: blue;
+    color: white;
+    position: absolute;
+  }
+
+  .option {
+    background: white;
+    color: black;
+    margin: 8px 0;
+    width: 100%;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="app">
+  <img src="https://i.imgur.com/1X4XKQG.png">
+  <h1>Will you be mine? 🥺</h1>
+  <p>Life is an incredible journey, and I want to spend every second of it with you.</p>
+
+  <button class="yes" onclick="page2()">YES</button>
+  <button class="no" id="noBtn" onmouseover="moveNo()">NO</button>
+</div>
+
+<script>
+  const app = document.getElementById("app");
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNo() {
+    const x = Math.random() * 200;
+    const y = Math.random() * 200;
+    noBtn.style.transform = translate(${x}px, ${y}px);
+  }
+
+  function page2() {
+    app.innerHTML = `
+      <img src="https://i.imgur.com/Z6XGZzS.png">
+      <h1>Quiz for you 😉</h1>
+      <p>Who fights a lot in this relationship? 😌</p>
+
+      <button class="option" onclick="page3()">Always You</button>
+      <button class="option" onclick="page3()">Me</button>
+      <button class="option" onclick="page3()">No One</button>
+    `;
+  }
+
+  function page3() {
+    app.innerHTML = `
+      <img src="https://i.imgur.com/Z6XGZzS.png">
+      <h1>Another one 😏</h1>
+      <p>Who is the absolute boss in this relationship? 👑</p>
+
+      <button class="option" onclick="page4()">Obviously You</button>
+      <button class="option" onclick="page4()">Me</button>
+      <button class="option" onclick="page4()">Your Mom</button>
+    `;
+  }
+
+  function page4() {
+    app.innerHTML = `
+      <img src="https://i.imgur.com/Fy6v3yF.png">
+      <h1>Something for you 🎁</h1>
+      <p>Pick your gift 👀</p>
+
+      <button class="option" onclick="page5()">Gift 1</button>
+      <button class="option" onclick="page5()">Gift 2</button>
+      <button class="option" onclick="page5()">Gift 3</button>
+    `;
+  }
+
+  function page5() {
+    app.innerHTML = `
+      <img src="https://i.imgur.com/8Km9tLL.png">
+      <h1>Think again 😭</h1>
+      <p>Life is an incredible journey, and I want to spend every second of it with you.</p>
+
+      <button class="yes" onclick="finalPage()">YES</button>
+      <button class="no" onmouseover="moveNo()">NO</button>
+    `;
+  }
+
+  function finalPage() {
+    app.innerHTML = `
+      <img src="https://i.imgur.com/6YQZ5cF.png">
+      <h1>YAYYY ❤️</h1>
+      <p>I love you so much 🥹💖</p>
+      <button class="yes">YES.</button>
+    `;
+  }
+</script>
+
+</body>
+</html>
